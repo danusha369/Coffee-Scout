@@ -1,0 +1,26 @@
+{
+  "name": "Sydney Coffee Scout",
+  "short_name": "Coffee Scout",
+  "description": "Search Sydney cafes by suburb, latte price, and bean brand before you go.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4ebe2",
+  "theme_color": "#442718",
+  "lang": "en-AU",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

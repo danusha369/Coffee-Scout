@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sydney Coffee Scout</title>
+    <meta name="theme-color" content="#442718" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Coffee Scout" />
+    <meta
+      name="description"
+      content="Search Sydney coffee shops by suburb, compare latte prices, see what beans are named publicly, and jump straight to the cafe website or Google Maps directions."
+    />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Sydney Coffee Scout</p>
+          <h1>Search before you buy the latte.</h1>
+          <p class="hero-text">
+            A Sydney-wide coffee directory built around one job: getting the
+            coffee you want without going in blind. Search by suburb, scan
+            verified latte prices where they are public, see which beans are
+            named, and jump straight to the website or Google Maps directions.
+          </p>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-panel-row">
+            <span class="panel-label">Checked</span>
+            <strong id="checked-date">9 July 2026</strong>
+          </div>
+          <div class="hero-panel-row">
+            <span class="panel-label">Focus</span>
+            <strong>Getting the coffee you want without going in blind</strong>
+          </div>
+          <p class="hero-panel-note">
+            Latte pricing, bean details, and menus can rotate. This page keeps
+            the search broad across Sydney, stays honest about what is verified
+            publicly, uses five-point community review scores, and gives you
+            quick Google Maps directions when the details are thin.
+          </p>
+          <button id="install-app" class="install-button" type="button" hidden>
+            Install app
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="controls">
+          <div class="search-panel">
+            <label class="field-label" for="search-input">Search cafes, suburbs, postcodes, roasters, or beans</label>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="Try Epping, Parramatta, Toby's Estate, ONA, 2121..."
+            />
+          </div>
+
+          <div class="filter-grid">
+            <div>
+              <label class="field-label" for="location-filter">Location</label>
+              <select id="location-filter" class="control-input">
+                <option value="all">All Sydney areas</option>
+                <option value="City">City</option>
+                <option value="North">North</option>
+                <option value="East">East</option>
+                <option value="Inner West">Inner West</option>
+                <option value="West">West</option>
+                <option value="South">South</option>
+                <option value="South West">South West</option>
+                <option value="Hills">Hills</option>
+                <option value="Northern Beaches">Northern Beaches</option>
+                <option value="Sutherland Shire">Sutherland Shire</option>
+                <option value="Other Sydney">Other Sydney</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label" for="bean-filter">Beans</label>
+              <select id="bean-filter" class="control-input">
+                <option value="all">Loading bean options...</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label" for="sort-filter">Sort by</label>
+              <select id="sort-filter" class="control-input">
+                <option value="featured">Best for going in informed</option>
+                <option value="review-desc">Review: high to low</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chip-panel">
+            <span class="field-label">Quick suburb filters</span>
+            <div id="suburb-chips" class="chip-list"></div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">Matches</span>
+              <strong id="visible-count" class="stat-value">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Latte Prices Verified</span>
+              <strong id="verified-price-count" class="stat-value">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Beans Named Publicly</span>
+              <strong id="bean-count" class="stat-value">0</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="results-area">
+          <div class="results-head">
+            <div>
+              <h2>Search Results</h2>
+              <p id="results-summary" class="results-summary">
+                Loading cafes...
+              </p>
+            </div>
+            <button id="clear-filters" class="clear-button" type="button">
+              Clear filters
+            </button>
+          </div>
+
+          <div id="results-grid" class="results-grid"></div>
+
+          <template id="card-template">
+            <article class="cafe-card">
+              <div class="card-topline">
+                <span class="card-area"></span>
+                <span class="card-price"></span>
+              </div>
+              <div class="card-body">
+                <div class="card-heading">
+                  <h3 class="card-name"></h3>
+                  <p class="card-suburb"></p>
+                </div>
+                <p class="card-description"></p>
+                <div class="badge-row"></div>
+                <dl class="detail-list">
+                  <div>
+                    <dt>Latte price</dt>
+                    <dd class="detail-price"></dd>
+                  </div>
+                  <div>
+                    <dt>Beans</dt>
+                    <dd class="detail-bean"></dd>
+                  </div>
+                  <div>
+                    <dt>Bean origin</dt>
+                    <dd class="detail-origin"></dd>
+                  </div>
+                  <div>
+                    <dt>Review score</dt>
+                    <dd class="detail-review"></dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="card-footer">
+                <div class="source-meta">
+                  <span class="source-date"></span>
+                </div>
+                <div class="source-links">
+                  <a class="menu-link" target="_blank" rel="noreferrer">Menu</a>
+                  <a class="website-link" target="_blank" rel="noreferrer">Website</a>
+                  <a class="directions-link" target="_blank" rel="noreferrer">Directions</a>
+                </div>
+              </div>
+            </article>
+          </template>
+
+          <button id="load-more" class="load-more-button" type="button" hidden>
+            Show more cafes
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <script src="cafes-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

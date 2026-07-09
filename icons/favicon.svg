@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title>Sydney Coffee Scout</title>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#7a4d2c" />
+      <stop offset="100%" stop-color="#442718" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <circle cx="256" cy="220" r="118" fill="#fff9f3" opacity="0.96" />
+  <path d="M174 214c0 45 36 82 82 82s82-37 82-82v-18H174v18Z" fill="#f4ebe2" />
+  <path d="M334 178h32c26 0 46 20 46 46s-20 46-46 46h-14" fill="none" stroke="#fff9f3" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M196 154c14 10 18 24 12 40" fill="none" stroke="#442718" stroke-width="14" stroke-linecap="round" />
+  <path d="M248 144c14 12 18 28 10 46" fill="none" stroke="#442718" stroke-width="14" stroke-linecap="round" />
+  <path d="M300 154c12 11 15 25 8 39" fill="none" stroke="#442718" stroke-width="14" stroke-linecap="round" />
+  <text x="256" y="390" text-anchor="middle" fill="#fff9f3" font-family="Arial, sans-serif" font-size="54" font-weight="700">SCOUT</text>
+</svg>
