@@ -1,4 +1,4 @@
-const CACHE_NAME = "coffee-scout-v2";
+const CACHE_NAME = "coffee-scout-v3";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -51,7 +51,18 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (requestUrl.pathname === "/" || requestUrl.pathname.endsWith(".html")) {
+  const networkFirstPaths = [
+    "/",
+    "/index.html",
+    "/app.js",
+    "/cafes-data.js",
+    "/styles.css",
+    "/manifest.webmanifest",
+    "/robots.txt",
+    "/sitemap.xml",
+  ];
+
+  if (networkFirstPaths.includes(requestUrl.pathname) || requestUrl.pathname.endsWith(".html")) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {

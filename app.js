@@ -1182,6 +1182,18 @@ function resetFilters() {
   render();
 }
 
+function applySearchTerm(value) {
+  state.search = String(value || "").trim();
+
+  if (state.search && state.suburb !== "all") {
+    state.suburb = "all";
+    renderSuburbChips();
+  }
+
+  state.visibleLimit = PAGE_SIZE;
+  render();
+}
+
 function setupSuggestionForm() {
   if (!suggestForm || !suggestStatus) {
     return;
@@ -1267,9 +1279,15 @@ function init() {
   registerServiceWorker();
 
   searchInput.addEventListener("input", (event) => {
-    state.search = event.target.value.trim();
-    state.visibleLimit = PAGE_SIZE;
-    render();
+    applySearchTerm(event.target.value);
+  });
+
+  searchInput.addEventListener("search", (event) => {
+    applySearchTerm(event.target.value);
+  });
+
+  searchInput.addEventListener("change", (event) => {
+    applySearchTerm(event.target.value);
   });
 
   locationFilter.addEventListener("change", (event) => {
