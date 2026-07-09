@@ -1,4 +1,4 @@
-const CACHE_NAME = "coffee-scout-v1";
+const CACHE_NAME = "coffee-scout-v2";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -6,10 +6,13 @@ const APP_SHELL = [
   "/app.js",
   "/cafes-data.js",
   "/manifest.webmanifest",
+  "/robots.txt",
+  "/sitemap.xml",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/apple-touch-icon.png",
   "/icons/favicon.svg",
+  "/social/og-image.png",
 ];
 
 self.addEventListener("install", (event) => {

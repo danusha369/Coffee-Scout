@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coffee-project-kappa-two.vercel.app/sitemap.xml

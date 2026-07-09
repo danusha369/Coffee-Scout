@@ -1,7 +1,7 @@
 {
   "name": "Sydney Coffee Scout",
   "short_name": "Coffee Scout",
-  "description": "Search Sydney cafes by suburb, latte price, and bean brand before you go.",
+  "description": "Find Sydney specialty cafes by latte price, beans, and location before you go.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

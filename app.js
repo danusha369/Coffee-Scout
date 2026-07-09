@@ -1,4 +1,5 @@
 const PAGE_SIZE = 36;
+const SUBMISSION_EMAIL = "danusha369@gmail.com";
 
 const manualCafes = [
   {
@@ -271,6 +272,33 @@ const quickSuburbs = [
   "Manly",
 ];
 
+const suburbSpotlights = [
+  {
+    suburb: "Surry Hills",
+    copy: "Compare some of Sydney's best-known specialty coffee stops before you decide where your next latte belongs.",
+  },
+  {
+    suburb: "Newtown",
+    copy: "Good for people chasing strong cafe density, Inner West staples, and a bean-first coffee culture.",
+  },
+  {
+    suburb: "Parramatta",
+    copy: "A useful west-side guide when you want a real latte and bean comparison without heading into the city.",
+  },
+  {
+    suburb: "Chatswood",
+    copy: "Fast to browse when you need a North Shore coffee stop with a visible price, brand, or menu link.",
+  },
+  {
+    suburb: "Epping",
+    copy: "A practical suburb guide for everyday coffee drinkers who want to know prices and beans before walking in.",
+  },
+  {
+    suburb: "Manly",
+    copy: "Ideal when you want a Northern Beaches coffee option that is easier to compare before you make the trip.",
+  },
+];
+
 const regionOrder = [
   "City",
   "North",
@@ -449,6 +477,10 @@ const clearFilters = document.querySelector("#clear-filters");
 const checkedDate = document.querySelector("#checked-date");
 const loadMoreButton = document.querySelector("#load-more");
 const installAppButton = document.querySelector("#install-app");
+const spotlightGrid = document.querySelector("#suburb-spotlights");
+const suggestForm = document.querySelector("#suggest-form");
+const suggestStatus = document.querySelector("#suggest-status");
+const resultsHead = document.querySelector(".results-head");
 const cardTemplate = document.querySelector("#card-template");
 let deferredInstallPrompt = null;
 
@@ -912,13 +944,108 @@ function renderSuburbChips() {
     }
 
     button.addEventListener("click", () => {
-      state.suburb = value;
-      state.visibleLimit = PAGE_SIZE;
-      renderSuburbChips();
-      render();
+      setSuburbFilter(value);
     });
 
     suburbChips.appendChild(button);
+  });
+}
+
+function setSuburbFilter(value, options = {}) {
+  state.suburb = value;
+  state.visibleLimit = PAGE_SIZE;
+
+  if (options.resetSearch) {
+    state.search = "";
+    searchInput.value = "";
+  }
+
+  if (options.resetSecondaryFilters) {
+    state.region = "all";
+    state.bean = "all";
+    locationFilter.value = "all";
+    beanFilter.value = "all";
+  }
+
+  renderSuburbChips();
+  render();
+
+  if (options.scroll && resultsHead && typeof resultsHead.scrollIntoView === "function") {
+    resultsHead.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function suburbItems(suburb) {
+  return cafes.filter((cafe) => cafe.suburb === suburb);
+}
+
+function mostCommonBeanBrand(items) {
+  const counts = new Map();
+
+  items
+    .filter((cafe) => cafe.beanBrandListed)
+    .forEach((cafe) => counts.set(cafe.beanBrand, (counts.get(cafe.beanBrand) || 0) + 1));
+
+  const ranked = Array.from(counts.entries()).sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0]));
+  return ranked[0]?.[0] || null;
+}
+
+function spotlightStats(suburb) {
+  const items = suburbItems(suburb);
+  const verified = items.filter((cafe) => cafe.lattePrice !== null);
+  const cheapest = verified.length > 0 ? Math.min(...verified.map((cafe) => cafe.lattePrice)) : null;
+  const topBean = mostCommonBeanBrand(items);
+
+  return {
+    total: items.length,
+    verifiedPrices: verified.length,
+    cheapest,
+    topBean,
+  };
+}
+
+function renderSpotlights() {
+  if (!spotlightGrid) {
+    return;
+  }
+
+  spotlightGrid.innerHTML = "";
+
+  suburbSpotlights.forEach((spotlight) => {
+    const stats = spotlightStats(spotlight.suburb);
+    const card = document.createElement("article");
+    card.className = "spotlight-card";
+
+    if (state.suburb === spotlight.suburb) {
+      card.classList.add("is-active");
+    }
+
+    card.innerHTML = `
+      <div class="spotlight-topline">
+        <span class="spotlight-tag">Suburb guide</span>
+        <span class="spotlight-count">${stats.total} cafes</span>
+      </div>
+      <div>
+        <h3>${spotlight.suburb}</h3>
+        <p>${spotlight.copy}</p>
+      </div>
+      <div class="spotlight-stats">
+        <span>${stats.verifiedPrices} latte prices</span>
+        <span>${stats.cheapest !== null ? `from ${currency(stats.cheapest)}` : "price checks growing"}</span>
+        <span>${stats.topBean ? `${stats.topBean} leads` : "bean data growing"}</span>
+      </div>
+      <button class="spotlight-button" type="button">View ${spotlight.suburb}</button>
+    `;
+
+    card.querySelector(".spotlight-button").addEventListener("click", () => {
+      setSuburbFilter(spotlight.suburb, {
+        resetSearch: true,
+        resetSecondaryFilters: true,
+        scroll: true,
+      });
+    });
+
+    spotlightGrid.appendChild(card);
   });
 }
 
@@ -1023,6 +1150,7 @@ function render() {
 
   renderStats(sorted);
   renderSummary(sorted);
+  renderSpotlights();
   resultsGrid.innerHTML = "";
 
   if (sorted.length === 0) {
@@ -1052,6 +1180,38 @@ function resetFilters() {
   sortFilter.value = "featured";
   renderSuburbChips();
   render();
+}
+
+function setupSuggestionForm() {
+  if (!suggestForm || !suggestStatus) {
+    return;
+  }
+
+  suggestForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(suggestForm);
+    const type = formData.get("type") || "Suggest a cafe";
+    const cafe = String(formData.get("cafe") || "").trim();
+    const suburb = String(formData.get("suburb") || "").trim();
+    const link = String(formData.get("link") || "").trim();
+    const notes = String(formData.get("notes") || "").trim();
+    const subject = `${type}: ${cafe} (${suburb})`;
+    const body = [
+      `${type}`,
+      "",
+      `Cafe: ${cafe}`,
+      `Suburb: ${suburb}`,
+      `Link: ${link || "No link provided"}`,
+      "",
+      "Details:",
+      notes,
+    ].join("\n");
+
+    window.location.href = `mailto:${SUBMISSION_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    suggestStatus.textContent = "Email draft opened. If it did not appear, copy the details into your usual email app and send them through.";
+    suggestForm.reset();
+  });
 }
 
 function setupInstallPrompt() {
@@ -1103,6 +1263,7 @@ function init() {
   renderSuburbChips();
   render();
   setupInstallPrompt();
+  setupSuggestionForm();
   registerServiceWorker();
 
   searchInput.addEventListener("input", (event) => {

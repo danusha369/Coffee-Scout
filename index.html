@@ -3,15 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sydney Coffee Scout</title>
+    <title>Sydney Coffee Scout | Find Sydney specialty cafes by latte price, beans, and location</title>
     <meta name="theme-color" content="#442718" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Coffee Scout" />
     <meta
       name="description"
-      content="Search Sydney coffee shops by suburb, compare latte prices, see what beans are named publicly, and jump straight to the cafe website or Google Maps directions."
+      content="Find Sydney specialty cafes by latte price, beans, and location before you go. Compare Sydney cafe latte prices, bean brands, and suburb guides in one place."
     />
+    <link rel="canonical" href="https://coffee-project-kappa-two.vercel.app/" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:site_name" content="Sydney Coffee Scout" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Find Sydney specialty cafes by latte price, beans, and location" />
+    <meta
+      property="og:description"
+      content="Search Sydney specialty coffee shops by suburb, compare latte prices, see which beans they use, and get directions before you go."
+    />
+    <meta property="og:url" content="https://coffee-project-kappa-two.vercel.app/" />
+    <meta property="og:image" content="https://coffee-project-kappa-two.vercel.app/social/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sydney Coffee Scout suburb coffee guide preview" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Find Sydney specialty cafes by latte price, beans, and location" />
+    <meta
+      name="twitter:description"
+      content="Compare Sydney cafe latte prices, bean brands, and suburb guides before you head out."
+    />
+    <meta name="twitter:image" content="https://coffee-project-kappa-two.vercel.app/social/og-image.png" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -22,19 +43,39 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Sydney Coffee Scout",
+        "url": "https://coffee-project-kappa-two.vercel.app/",
+        "description": "Find Sydney specialty cafes by latte price, beans, and location before you go.",
+        "areaServed": "Sydney, New South Wales, Australia",
+        "keywords": [
+          "best specialty coffee Sydney",
+          "Sydney cafe latte prices",
+          "coffee beans used by Sydney cafes"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div class="page-shell">
       <header class="hero">
         <div class="hero-copy">
           <p class="eyebrow">Sydney Coffee Scout</p>
-          <h1>Search before you buy the latte.</h1>
+          <h1>Find Sydney specialty cafes by latte price, beans, and location before you go.</h1>
           <p class="hero-text">
-            A Sydney-wide coffee directory built around one job: getting the
-            coffee you want without going in blind. Search by suburb, scan
-            verified latte prices where they are public, see which beans are
-            named, and jump straight to the website or Google Maps directions.
+            Coffee Scout helps you compare Sydney cafe latte prices, bean
+            brands, suburb guides, and directions in one place. If you are
+            searching for the best specialty coffee Sydney has to offer, start
+            here before you walk in blind.
           </p>
+          <div class="hero-points">
+            <span class="hero-point">Latte prices you can compare fast</span>
+            <span class="hero-point">Beans and roasters named clearly</span>
+            <span class="hero-point">Suburb-by-suburb Sydney coffee guides</span>
+          </div>
         </div>
 
         <div class="hero-panel">
@@ -57,6 +98,33 @@
           </button>
         </div>
       </header>
+
+      <section class="value-strip" aria-label="Why people use Coffee Scout">
+        <article class="value-card">
+          <span class="value-label">Latte Price</span>
+          <h2>Know the milk coffee range before you order.</h2>
+          <p>
+            Compare verified latte prices across Sydney suburbs so you can spot
+            cheaper daily options and premium coffee destinations faster.
+          </p>
+        </article>
+        <article class="value-card">
+          <span class="value-label">Beans</span>
+          <h2>See who is pouring ONA, Toby's Estate, Single O, and more.</h2>
+          <p>
+            Search by bean brand when you care about the roaster, not just the
+            cafe name on the door.
+          </p>
+        </article>
+        <article class="value-card">
+          <span class="value-label">Location</span>
+          <h2>Find the right Sydney suburb guide before you head out.</h2>
+          <p>
+            Jump between Surry Hills, Newtown, Parramatta, Chatswood, Epping,
+            and Manly to find a specialty coffee stop that suits your day.
+          </p>
+        </article>
+      </section>
 
       <main class="layout">
         <section class="controls">
@@ -130,6 +198,21 @@
         </section>
 
         <section class="results-area">
+          <section class="spotlight-section" aria-labelledby="spotlight-heading">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Suburb Guides</p>
+                <h2 id="spotlight-heading">Start with the Sydney suburbs people search most.</h2>
+              </div>
+              <p class="section-copy">
+                These spotlight guides make the site more useful for searches
+                like “best specialty coffee Sydney”, “Sydney cafe latte prices”,
+                and “coffee beans used by Sydney cafes”.
+              </p>
+            </div>
+            <div id="suburb-spotlights" class="spotlight-grid"></div>
+          </section>
+
           <div class="results-head">
             <div>
               <h2>Search Results</h2>
@@ -192,6 +275,85 @@
           <button id="load-more" class="load-more-button" type="button" hidden>
             Show more cafes
           </button>
+
+          <section class="community-section" aria-labelledby="community-heading">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Community</p>
+                <h2 id="community-heading">Help grow the directory.</h2>
+              </div>
+              <p class="section-copy">
+                Spotted a new Sydney specialty cafe or found a menu change? Send
+                it through so the guide stays useful and up to date for everyone.
+              </p>
+            </div>
+
+            <div class="community-grid">
+              <article class="community-card">
+                <h3>What to send</h3>
+                <p>
+                  The most useful updates include a cafe name, suburb, current
+                  latte price, bean brand, menu link, and anything that changed
+                  since the last check.
+                </p>
+                <p>
+                  This is also a good way to help expand suburb guides like
+                  Surry Hills, Newtown, Parramatta, Chatswood, Epping, and
+                  Manly over time.
+                </p>
+              </article>
+
+              <form id="suggest-form" class="suggest-form">
+                <div class="suggest-grid">
+                  <label>
+                    <span class="field-label">Type</span>
+                    <select name="type" class="control-input">
+                      <option value="Suggest a cafe">Suggest a cafe</option>
+                      <option value="Suggest an update">Suggest an update</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    <span class="field-label">Cafe name</span>
+                    <input name="cafe" class="control-input" type="text" placeholder="Cafe name" required />
+                  </label>
+
+                  <label>
+                    <span class="field-label">Suburb</span>
+                    <input name="suburb" class="control-input" type="text" placeholder="Suburb" required />
+                  </label>
+
+                  <label>
+                    <span class="field-label">Link</span>
+                    <input
+                      name="link"
+                      class="control-input"
+                      type="url"
+                      placeholder="Menu, website, or Google Maps link"
+                    />
+                  </label>
+                </div>
+
+                <label>
+                  <span class="field-label">What should be added or changed?</span>
+                  <textarea
+                    name="notes"
+                    class="control-input suggest-textarea"
+                    rows="5"
+                    placeholder="Examples: latte is now $5.50, serving ONA Raspberry Candy, new cafe in Epping, menu updated this week..."
+                    required
+                  ></textarea>
+                </label>
+
+                <div class="suggest-actions">
+                  <button class="submit-button" type="submit">Open suggestion email</button>
+                  <p class="fine-print">This opens your email app with the details filled in.</p>
+                </div>
+              </form>
+            </div>
+
+            <p id="suggest-status" class="suggest-status" aria-live="polite"></p>
+          </section>
         </section>
       </main>
     </div>
