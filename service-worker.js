@@ -1,4 +1,4 @@
-const CACHE_NAME = "coffee-scout-v3";
+const CACHE_NAME = "coffee-scout-v4";
 const APP_SHELL = [
   "/",
   "/index.html",

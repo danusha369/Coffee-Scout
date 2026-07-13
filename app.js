@@ -3,6 +3,66 @@ const SUBMISSION_EMAIL = "danusha369@gmail.com";
 
 const manualCafes = [
   {
+    id: "industry-beans-castlereagh-street",
+    name: "Industry Beans Castlereagh St.",
+    street: "8 Castlereagh Street",
+    suburb: "Sydney CBD",
+    postcode: "2000",
+    region: "City",
+    lattePrice: 5.9,
+    priceNote: "Latte listed at $5.90 on the current Castlereagh Street Ritual menu",
+    beanBrand: "Industry Beans",
+    beanName: "Fitzroy Street Blend",
+    beanOrigin: "Timor-Leste; Uganda; Laos",
+    originListed: true,
+    websiteUrl: "https://industrybeans.com/pages/castlereagh-st-sydney-cafe",
+    menuUrl: "https://ritual.co/order/industry-beans-castlereagh-st-8-castlereagh-street-sydney/646992",
+    description:
+      "A newer CBD specialty coffee stop with a current public latte price and a house blend whose three origins are published by the roaster.",
+    searchTerms: ["industry beans", "castlereagh street", "fitzroy street blend", "timor-leste", "uganda", "laos", "city"],
+    checkedDate: "13 July 2026",
+  },
+  {
+    id: "axil-coffee-surry-hills",
+    name: "Axil Coffee Roasters",
+    street: "365 Crown Street",
+    suburb: "Surry Hills",
+    postcode: "2010",
+    region: "East",
+    lattePrice: null,
+    priceNote: "The Sydney cafe is confirmed open, but no current public latte price was found",
+    beanBrand: "Axil Coffee",
+    beanName: "Axil signature blends and competition coffees",
+    beanOrigin: "Rotating blends and single origins; the current milk-coffee selection is not fixed publicly",
+    originListed: false,
+    websiteUrl: "https://axilcoffee.com.au/pages/surry-hills",
+    menuUrl: null,
+    description:
+      "Axil's first interstate flagship opened in Surry Hills in November 2025, with its own blends, competition coffees, and a dedicated brew bar.",
+    searchTerms: ["axil", "axil coffee", "crown street", "surry hills", "brew bar", "east"],
+    checkedDate: "13 July 2026",
+  },
+  {
+    id: "solstice-summer-hill",
+    name: "Solstice",
+    street: "117 Smith Street",
+    suburb: "Summer Hill",
+    postcode: "2130",
+    region: "Inner West",
+    lattePrice: null,
+    priceNote: "No current public latte price was visible on the cafe's ordering page",
+    beanBrand: "The New Paradigm",
+    beanName: "Rotating single-origin coffee",
+    beanOrigin: "Single-day lots that rotate; the current milk-coffee origin is not fixed publicly",
+    originListed: false,
+    websiteUrl: "https://www.solsticesummerhill.com.au/",
+    menuUrl: "https://www.solsticesummerhill.com.au/s/order",
+    description:
+      "The Summer Hill flagship for local micro-roaster The New Paradigm, serving an all-single-origin coffee program with rotating lots.",
+    searchTerms: ["solstice", "summer hill", "the new paradigm", "single origin", "smith street", "inner west"],
+    checkedDate: "13 July 2026",
+  },
+  {
     id: "leaf-cafe-epping",
     name: "Leaf Cafe & Co",
     street: "74 Rawson Street",
@@ -205,6 +265,17 @@ const manualCafes = [
 ];
 
 const verifiedOverrides = {
+  "industry-beans-york-st-40-york-street-sydney": {
+    beanBrand: "Industry Beans",
+    beanName: "Fitzroy Street Blend",
+    beanOrigin: "Timor-Leste; Uganda; Laos",
+    originListed: true,
+    websiteUrl: "https://industrybeans.com/pages/york-st-cafe",
+    description:
+      "The established York Street cafe remains open, with its current official page and the origins of its signature house espresso now documented.",
+    searchTerms: ["industry beans", "york street", "fitzroy street blend", "timor-leste", "uganda", "laos", "city"],
+    checkedDate: "13 July 2026",
+  },
   "mecca-alexandria-alexandria": {
     lattePrice: 6.05,
     priceNote: "Latte from the public Hey You menu",
@@ -461,7 +532,7 @@ const state = {
 };
 
 const baseCafes = Array.isArray(window.CAFE_DATA) ? window.CAFE_DATA : [];
-const dataRefreshDate = window.CAFE_DATA_UPDATED_AT || "2026-07-09";
+const dataRefreshDate = window.CAFE_DATA_UPDATED_AT || "2026-07-13";
 
 const searchInput = document.querySelector("#search-input");
 const locationFilter = document.querySelector("#location-filter");
