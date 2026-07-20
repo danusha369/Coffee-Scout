@@ -3,6 +3,66 @@ const SUBMISSION_EMAIL = "danusha369@gmail.com";
 
 const manualCafes = [
   {
+    id: "hue-coffee-crows-nest",
+    name: "Hue Coffee",
+    street: "2B Clarke Street",
+    suburb: "Crows Nest",
+    postcode: "2065",
+    region: "North",
+    lattePrice: null,
+    priceNote: "No current public standard latte price was found",
+    beanBrand: "Hue Coffee",
+    beanName: "Hue micro-roastery coffee",
+    beanOrigin: "House-roasted coffees rotate; the current milk-coffee origin is not fixed publicly",
+    originListed: false,
+    websiteUrl: "https://www.instagram.com/huecoffeesydney/",
+    menuUrl: null,
+    description:
+      "A new Crows Nest specialty cafe and micro-roastery focused on house-roasted coffee and precision filter service.",
+    searchTerms: ["hue", "hue coffee", "crows nest", "clarke street", "micro roastery", "filter", "north"],
+    checkedDate: "20 July 2026",
+  },
+  {
+    id: "stitch-coffee-marrickville",
+    name: "Stitch Coffee",
+    street: "15 Sydney Street",
+    suburb: "Marrickville",
+    postcode: "2204",
+    region: "Inner West",
+    lattePrice: null,
+    priceNote: "No current public standard latte price was found for the Marrickville cafe",
+    beanBrand: "Stitch Coffee",
+    beanName: "Stitch blends and rotating single origins",
+    beanOrigin: "Rotating blends and single origins; the current milk-coffee selection is not fixed publicly",
+    originListed: false,
+    websiteUrl: "https://stitch.coffee/pages/stores-and-stockists",
+    menuUrl: null,
+    description:
+      "Stitch's new Marrickville cafe, roastery and retail space adds a dedicated brew bar to the Inner West coffee circuit.",
+    searchTerms: ["stitch", "stitch coffee", "marrickville", "sydney street", "roastery", "brew bar", "inner west"],
+    checkedDate: "20 July 2026",
+  },
+  {
+    id: "festive-coffee-ashfield",
+    name: "Festive Coffee",
+    street: "2 Markham Place",
+    suburb: "Ashfield",
+    postcode: "2131",
+    region: "Inner West",
+    lattePrice: null,
+    priceNote: "No current public standard latte price was found",
+    beanBrand: "Festive Coffee",
+    beanName: "Rotating specialty coffee",
+    beanOrigin: "Rotating coffees; an Ethiopian coffee is used for the cafe's Cloud Aix signature drink",
+    originListed: false,
+    websiteUrl: "https://www.instagram.com/festivecoffee/",
+    menuUrl: null,
+    description:
+      "A Taiwanese-influenced Ashfield specialty cafe pairing rotating coffee with oolong and signature drinks such as the Cloud Aix.",
+    searchTerms: ["festive", "festive coffee", "ashfield", "markham place", "taiwanese", "oolong", "ethiopia", "inner west"],
+    checkedDate: "20 July 2026",
+  },
+  {
     id: "industry-beans-castlereagh-street",
     name: "Industry Beans Castlereagh St.",
     street: "8 Castlereagh Street",
@@ -532,7 +592,7 @@ const state = {
 };
 
 const baseCafes = Array.isArray(window.CAFE_DATA) ? window.CAFE_DATA : [];
-const dataRefreshDate = window.CAFE_DATA_UPDATED_AT || "2026-07-13";
+const dataRefreshDate = window.CAFE_DATA_UPDATED_AT || "2026-07-20";
 
 const searchInput = document.querySelector("#search-input");
 const locationFilter = document.querySelector("#location-filter");
