@@ -3,6 +3,26 @@ const SUBMISSION_EMAIL = "danusha369@gmail.com";
 
 const manualCafes = [
   {
+    id: "adelaides-kitchen-paddington",
+    name: "Adelaide's Kitchen",
+    street: "9 Regent Street",
+    suburb: "Paddington",
+    postcode: "2021",
+    region: "East",
+    lattePrice: null,
+    priceNote: "No current public standard latte price was found",
+    beanBrand: "Lay Day Coffee",
+    beanName: "Lay Day seasonal coffee",
+    beanOrigin: "Seasonally sourced coffees; the current milk-coffee origin is not fixed publicly",
+    originListed: false,
+    websiteUrl: "https://www.instagram.com/adelaideskitchen/",
+    menuUrl: null,
+    description:
+      "A new neighbourhood cafe in a Paddington terrace, serving Lay Day Coffee with pastries and a gradually expanding breakfast menu.",
+    searchTerms: ["adelaide's kitchen", "adelaides kitchen", "paddington", "regent street", "lay day", "east"],
+    checkedDate: "27 July 2026",
+  },
+  {
     id: "hue-coffee-crows-nest",
     name: "Hue Coffee",
     street: "2B Clarke Street",
@@ -592,7 +612,7 @@ const state = {
 };
 
 const baseCafes = Array.isArray(window.CAFE_DATA) ? window.CAFE_DATA : [];
-const dataRefreshDate = window.CAFE_DATA_UPDATED_AT || "2026-07-20";
+const dataRefreshDate = window.CAFE_DATA_UPDATED_AT || "2026-07-27";
 
 const searchInput = document.querySelector("#search-input");
 const locationFilter = document.querySelector("#location-filter");
