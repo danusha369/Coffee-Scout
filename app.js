@@ -20,7 +20,7 @@ const manualCafes = [
     description:
       "A new neighbourhood cafe in a Paddington terrace, serving Lay Day Coffee with pastries and a gradually expanding breakfast menu.",
     searchTerms: ["adelaide's kitchen", "adelaides kitchen", "paddington", "regent street", "lay day", "east"],
-    checkedDate: "3 August 2026",
+    checkedDate: "15 August 2026",
   },
   {
     id: "hue-coffee-crows-nest",
@@ -40,7 +40,7 @@ const manualCafes = [
     description:
       "A new Crows Nest specialty cafe and micro-roastery focused on house-roasted coffee and precision filter service.",
     searchTerms: ["hue", "hue coffee", "crows nest", "clarke street", "micro roastery", "filter", "north"],
-    checkedDate: "3 August 2026",
+    checkedDate: "15 August 2026",
   },
   {
     id: "stitch-coffee-marrickville",
@@ -60,7 +60,7 @@ const manualCafes = [
     description:
       "Stitch's new Marrickville cafe, roastery and retail space adds a dedicated brew bar to the Inner West coffee circuit.",
     searchTerms: ["stitch", "stitch coffee", "marrickville", "sydney street", "roastery", "brew bar", "inner west"],
-    checkedDate: "3 August 2026",
+    checkedDate: "15 August 2026",
   },
   {
     id: "festive-coffee-ashfield",
@@ -80,7 +80,7 @@ const manualCafes = [
     description:
       "A Taiwanese-influenced Ashfield specialty cafe pairing rotating coffee with oolong and signature drinks such as the Cloud Aix.",
     searchTerms: ["festive", "festive coffee", "ashfield", "markham place", "taiwanese", "oolong", "ethiopia", "inner west"],
-    checkedDate: "3 August 2026",
+    checkedDate: "15 August 2026",
   },
   {
     id: "industry-beans-castlereagh-street",
@@ -100,7 +100,7 @@ const manualCafes = [
     description:
       "A newer CBD specialty coffee stop with a current public latte price and a house blend whose three origins are published by the roaster.",
     searchTerms: ["industry beans", "castlereagh street", "fitzroy street blend", "timor-leste", "uganda", "laos", "city"],
-    checkedDate: "3 August 2026",
+    checkedDate: "15 August 2026",
   },
   {
     id: "axil-coffee-surry-hills",
@@ -120,7 +120,7 @@ const manualCafes = [
     description:
       "Axil's first interstate flagship opened in Surry Hills in November 2025, with its own blends, competition coffees, and a dedicated brew bar.",
     searchTerms: ["axil", "axil coffee", "crown street", "surry hills", "brew bar", "east"],
-    checkedDate: "3 August 2026",
+    checkedDate: "15 August 2026",
   },
   {
     id: "solstice-summer-hill",
@@ -140,7 +140,7 @@ const manualCafes = [
     description:
       "The Summer Hill flagship for local micro-roaster The New Paradigm, serving an all-single-origin coffee program with rotating lots.",
     searchTerms: ["solstice", "summer hill", "the new paradigm", "single origin", "smith street", "inner west"],
-    checkedDate: "3 August 2026",
+    checkedDate: "15 August 2026",
   },
   {
     id: "leaf-cafe-epping",
