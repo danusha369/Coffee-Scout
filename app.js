@@ -3,6 +3,29 @@ const SUBMISSION_EMAIL = "danusha369@gmail.com";
 
 const manualCafes = [
   {
+    id: "cafe-alma-darling-quarter",
+    name: "Cafe Alma",
+    street: "Shop 14, 1-25 Harbour Street",
+    suburb: "Sydney CBD",
+    postcode: "2000",
+    region: "City",
+    lattePrice: 4.3,
+    priceNote: "Latte listed at $4.30 on the current Darling Quarter Ritual menu",
+    beanBrand: "Chambers Fine Coffee",
+    beanName: "Chambers Fine Coffee",
+    beanOrigin: "Sydney-roasted specialty coffee; the current espresso blend origin is not fixed publicly",
+    originListed: false,
+    websiteUrl: "https://cafealma.com.au/",
+    menuUrl: "https://ritual.co/order/cafe-alma-darlingquarter-sydney/91ac",
+    reviewScore: 4.5,
+    reviewCount: 5,
+    reviewSource: "OpenTable",
+    description:
+      "A Darling Quarter specialty cafe serving Chambers Fine Coffee, with an unusually affordable publicly listed latte and a Mediterranean-influenced brunch menu.",
+    searchTerms: ["cafe alma", "alma", "darling quarter", "darling harbour", "harbour street", "chambers", "city"],
+    checkedDate: "17 August 2026",
+  },
+  {
     id: "adelaides-kitchen-paddington",
     name: "Adelaide's Kitchen",
     street: "9 Regent Street",
@@ -20,7 +43,7 @@ const manualCafes = [
     description:
       "A new neighbourhood cafe in a Paddington terrace, serving Lay Day Coffee with pastries and a gradually expanding breakfast menu.",
     searchTerms: ["adelaide's kitchen", "adelaides kitchen", "paddington", "regent street", "lay day", "east"],
-    checkedDate: "15 August 2026",
+    checkedDate: "17 August 2026",
   },
   {
     id: "hue-coffee-crows-nest",
@@ -40,7 +63,7 @@ const manualCafes = [
     description:
       "A new Crows Nest specialty cafe and micro-roastery focused on house-roasted coffee and precision filter service.",
     searchTerms: ["hue", "hue coffee", "crows nest", "clarke street", "micro roastery", "filter", "north"],
-    checkedDate: "15 August 2026",
+    checkedDate: "17 August 2026",
   },
   {
     id: "stitch-coffee-marrickville",
@@ -60,7 +83,7 @@ const manualCafes = [
     description:
       "Stitch's new Marrickville cafe, roastery and retail space adds a dedicated brew bar to the Inner West coffee circuit.",
     searchTerms: ["stitch", "stitch coffee", "marrickville", "sydney street", "roastery", "brew bar", "inner west"],
-    checkedDate: "15 August 2026",
+    checkedDate: "17 August 2026",
   },
   {
     id: "festive-coffee-ashfield",
@@ -80,7 +103,7 @@ const manualCafes = [
     description:
       "A Taiwanese-influenced Ashfield specialty cafe pairing rotating coffee with oolong and signature drinks such as the Cloud Aix.",
     searchTerms: ["festive", "festive coffee", "ashfield", "markham place", "taiwanese", "oolong", "ethiopia", "inner west"],
-    checkedDate: "15 August 2026",
+    checkedDate: "17 August 2026",
   },
   {
     id: "industry-beans-castlereagh-street",
@@ -100,7 +123,7 @@ const manualCafes = [
     description:
       "A newer CBD specialty coffee stop with a current public latte price and a house blend whose three origins are published by the roaster.",
     searchTerms: ["industry beans", "castlereagh street", "fitzroy street blend", "timor-leste", "uganda", "laos", "city"],
-    checkedDate: "15 August 2026",
+    checkedDate: "17 August 2026",
   },
   {
     id: "axil-coffee-surry-hills",
@@ -120,7 +143,7 @@ const manualCafes = [
     description:
       "Axil's first interstate flagship opened in Surry Hills in November 2025, with its own blends, competition coffees, and a dedicated brew bar.",
     searchTerms: ["axil", "axil coffee", "crown street", "surry hills", "brew bar", "east"],
-    checkedDate: "15 August 2026",
+    checkedDate: "17 August 2026",
   },
   {
     id: "solstice-summer-hill",
@@ -140,7 +163,7 @@ const manualCafes = [
     description:
       "The Summer Hill flagship for local micro-roaster The New Paradigm, serving an all-single-origin coffee program with rotating lots.",
     searchTerms: ["solstice", "summer hill", "the new paradigm", "single origin", "smith street", "inner west"],
-    checkedDate: "15 August 2026",
+    checkedDate: "17 August 2026",
   },
   {
     id: "leaf-cafe-epping",
@@ -830,6 +853,11 @@ function reviewSummary(cafe) {
 
   if (cafe.reviewSource === "Google Maps") {
     return `${cafe.reviewScore.toFixed(1)} / 5 on Google Maps.`;
+  }
+
+  if (cafe.reviewSource && cafe.reviewSource !== "Beanhunter") {
+    const countLabel = cafe.reviewCount > 0 ? ` from ${cafe.reviewCount} reviews` : "";
+    return `${cafe.reviewScore.toFixed(1)} / 5 on ${cafe.reviewSource}${countLabel}.`;
   }
 
   if (cafe.reviewCount > 0) {
