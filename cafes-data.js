@@ -1,4 +1,4 @@
-window.CAFE_DATA_UPDATED_AT = "2026-08-17";
+window.CAFE_DATA_UPDATED_AT = "2026-08-24";
 window.CAFE_DATA = [
   {
     "id": "thelma-and-louise-neutral-bay",

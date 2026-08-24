@@ -3,6 +3,26 @@ const SUBMISSION_EMAIL = "danusha369@gmail.com";
 
 const manualCafes = [
   {
+    id: "mecca-coffee-foley-street-darlinghurst",
+    name: "Mecca Coffee Foley Street",
+    street: "Shop 11, 90 Oxford Street (enter via Foley Street)",
+    suburb: "Darlinghurst",
+    postcode: "2010",
+    region: "East",
+    lattePrice: null,
+    priceNote: "No current public standard latte price was found for the Foley Street cafe",
+    beanBrand: "Mecca",
+    beanName: "Moonwalker Blend",
+    beanOrigin: "Eastern Highlands, Papua New Guinea; Tolima, Colombia; Sul de Minas, Brazil",
+    originListed: true,
+    websiteUrl: "https://www.mecca.coffee/pages/mecca-coffee-foley-street",
+    menuUrl: null,
+    description:
+      "Mecca's new Darlinghurst flagship is an intimate Foley Street coffee bar serving its Moonwalker milk blend alongside rotating single-lot coffees.",
+    searchTerms: ["mecca", "foley street", "oxford street", "darlinghurst", "moonwalker", "papua new guinea", "colombia", "brazil", "east"],
+    checkedDate: "24 August 2026",
+  },
+  {
     id: "cafe-alma-darling-quarter",
     name: "Cafe Alma",
     street: "Shop 14, 1-25 Harbour Street",
@@ -23,7 +43,7 @@ const manualCafes = [
     description:
       "A Darling Quarter specialty cafe serving Chambers Fine Coffee, with an unusually affordable publicly listed latte and a Mediterranean-influenced brunch menu.",
     searchTerms: ["cafe alma", "alma", "darling quarter", "darling harbour", "harbour street", "chambers", "city"],
-    checkedDate: "17 August 2026",
+    checkedDate: "24 August 2026",
   },
   {
     id: "adelaides-kitchen-paddington",
@@ -43,7 +63,7 @@ const manualCafes = [
     description:
       "A new neighbourhood cafe in a Paddington terrace, serving Lay Day Coffee with pastries and a gradually expanding breakfast menu.",
     searchTerms: ["adelaide's kitchen", "adelaides kitchen", "paddington", "regent street", "lay day", "east"],
-    checkedDate: "17 August 2026",
+    checkedDate: "24 August 2026",
   },
   {
     id: "hue-coffee-crows-nest",
@@ -63,7 +83,7 @@ const manualCafes = [
     description:
       "A new Crows Nest specialty cafe and micro-roastery focused on house-roasted coffee and precision filter service.",
     searchTerms: ["hue", "hue coffee", "crows nest", "clarke street", "micro roastery", "filter", "north"],
-    checkedDate: "17 August 2026",
+    checkedDate: "24 August 2026",
   },
   {
     id: "stitch-coffee-marrickville",
@@ -83,7 +103,7 @@ const manualCafes = [
     description:
       "Stitch's new Marrickville cafe, roastery and retail space adds a dedicated brew bar to the Inner West coffee circuit.",
     searchTerms: ["stitch", "stitch coffee", "marrickville", "sydney street", "roastery", "brew bar", "inner west"],
-    checkedDate: "17 August 2026",
+    checkedDate: "24 August 2026",
   },
   {
     id: "festive-coffee-ashfield",
@@ -103,7 +123,7 @@ const manualCafes = [
     description:
       "A Taiwanese-influenced Ashfield specialty cafe pairing rotating coffee with oolong and signature drinks such as the Cloud Aix.",
     searchTerms: ["festive", "festive coffee", "ashfield", "markham place", "taiwanese", "oolong", "ethiopia", "inner west"],
-    checkedDate: "17 August 2026",
+    checkedDate: "24 August 2026",
   },
   {
     id: "industry-beans-castlereagh-street",
@@ -123,7 +143,7 @@ const manualCafes = [
     description:
       "A newer CBD specialty coffee stop with a current public latte price and a house blend whose three origins are published by the roaster.",
     searchTerms: ["industry beans", "castlereagh street", "fitzroy street blend", "timor-leste", "uganda", "laos", "city"],
-    checkedDate: "17 August 2026",
+    checkedDate: "24 August 2026",
   },
   {
     id: "axil-coffee-surry-hills",
@@ -143,7 +163,7 @@ const manualCafes = [
     description:
       "Axil's first interstate flagship opened in Surry Hills in November 2025, with its own blends, competition coffees, and a dedicated brew bar.",
     searchTerms: ["axil", "axil coffee", "crown street", "surry hills", "brew bar", "east"],
-    checkedDate: "17 August 2026",
+    checkedDate: "24 August 2026",
   },
   {
     id: "solstice-summer-hill",
@@ -163,7 +183,7 @@ const manualCafes = [
     description:
       "The Summer Hill flagship for local micro-roaster The New Paradigm, serving an all-single-origin coffee program with rotating lots.",
     searchTerms: ["solstice", "summer hill", "the new paradigm", "single origin", "smith street", "inner west"],
-    checkedDate: "17 August 2026",
+    checkedDate: "24 August 2026",
   },
   {
     id: "leaf-cafe-epping",
